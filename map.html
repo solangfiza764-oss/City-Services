@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hyderabad Map Directions</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet-routing-machine/dist/leaflet-routing-machine.css" />
+  <style>
+    body, html { margin:0; padding:0; height:100%; font-family:Arial, sans-serif; }
+    .main-header { margin:0; position:sticky; top:0; background:#1360e4; color:white; font-weight:bold; display:flex; justify-content:space-between; align-items:center; padding:12px 25px; z-index:1000; }
+    .navbar a { color:white; text-decoration:none; margin:0 15px; font-size:1rem; transition:color 0.3s; }
+    .navbar a:hover { color:#42dcff; }
+    .search-container { padding:10px 20px; background:#f1f1f1; display:flex; justify-content:center; align-items:center; gap:10px; }
+    .search-container input { padding:8px 12px; width:300px; border-radius:5px; border:1px solid #ccc; }
+    .search-container button { padding:8px 15px; border-radius:5px; border:none; background:#1360e4; color:white; cursor:pointer; }
+    .search-container button:hover { background:#0b44a0; }
+    #map { height: calc(100vh - 100px); width: 100%; }
+  </style>
+</head>
+<body>
+
+<header class="main-header">
+  <div class="brand">CityLife Hyderabad</div>
+  <div class="navbar">
+    <a href="/home.html">Home</a>
+    <a href="map.html">Map</a>
+  </div>
+</header>
+
+<div class="search-container">
+  <input type="text" id="startInput" placeholder="Enter current location in Hyderabad...">
+  <input type="text" id="endInput" placeholder="Enter destination in Hyderabad...">
+  <button onclick="searchRoute()">Show Route</button>
+</div>
+
+
+<div id="map"></div>
+
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+<script src="https://unpkg.com/leaflet-routing-machine/dist/leaflet-routing-machine.js"></script>
+<script>
+  // Hyderabad center & bounds
+  var hyderabadCenter = [25.3960, 68.3578];
+  var hyderabadBounds = [
+    [25.05, 67.90],
+    [25.75, 68.75]
+  ];
+
+  // Initialize map
+  var map = L.map('map', {
+    maxBounds: hyderabadBounds,
+    maxBoundsViscosity: 1.0
+  }).setView(hyderabadCenter, 13);
+
+  // Add map tiles
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxZoom: 19,
+    attribution: '© OpenStreetMap'
+  }).addTo(map);
+
+  var control; // Routing control
+
+  // Function to geocode a location
+  async function geocodeLocation(location) {
+    const response = await fetch(`https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(location)}, Sindh, Pakistan`);
+    const data = await response.json();
+    if (data.length === 0) return null;
+    const lat = parseFloat(data[0].lat);
+    const lon = parseFloat(data[0].lon);
+    return [lat, lon];
+  }
+
+  // Function to check if point is inside Hyderabad
+  function isInsideHyderabad(lat, lon) {
+    const sw = L.latLng(hyderabadBounds[0]);
+    const ne = L.latLng(hyderabadBounds[1]);
+    const bounds = L.latLngBounds(sw, ne);
+    return bounds.contains([lat, lon]);
+  }
+
+  // Main function to draw route
+  async function searchRoute() {
+    const startLoc = document.getElementById('startInput').value.trim();
+    const endLoc = document.getElementById('endInput').value.trim();
+
+    if (!startLoc || !endLoc) {
+      alert("⚠️ Please enter both current and destination locations!");
+      return;
+    }
+
+    try {
+      const startCoords = await geocodeLocation(startLoc);
+      const endCoords = await geocodeLocation(endLoc);
+
+      if (!startCoords) {
+        alert(`❌ Current location "${startLoc}" not found!`);
+        return;
+      }
+      if (!endCoords) {
+        alert(`❌ Destination "${endLoc}" not found!`);
+        return;
+      }
+
+      // Check both inside Hyderabad
+      if (!isInsideHyderabad(...startCoords)) {
+        alert(`🚫 Start location "${startLoc}" is outside Hyderabad city limits!`);
+        return;
+      }
+      if (!isInsideHyderabad(...endCoords)) {
+        alert(`🚫 Destination "${endLoc}" is outside Hyderabad city limits!`);
+        return;
+      }
+
+      // Remove previous route if exists
+      if (control) map.removeControl(control);
+
+      // Draw route
+      control = L.Routing.control({
+        waypoints: [
+          L.latLng(startCoords[0], startCoords[1]),
+          L.latLng(endCoords[0], endCoords[1])
+        ],
+        routeWhileDragging: false,
+        draggableWaypoints: false,
+        addWaypoints: false,
+        show: true,
+        lineOptions: { addWaypoints: false }
+      }).addTo(map);
+
+      map.fitBounds([startCoords, endCoords]);
+
+    } catch (err) {
+      console.error(err);
+      alert("❌ Error searching locations. Please try again later.");
+    }
+  }
+</script>
+
+
+</body>
+</html>

@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>City Services Platform</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <script src="app.js" defer></script>
+  <script src="services.js" defer></script>
+</head>
+<body>
+    
+<!-- Main Header -->
+<header class="main-header">
+    <div class="brand" style="color: white;">CityLife Hyderabad</div>
+    <nav class="navbar">
+      <a href="#welcome">Home</a>
+      <a href="#services">Services</a>
+      <a href="#contact">Contact</a>
+      <a href="map.html">Map</a>
+      <a href="index.html">Back</a>
+    </nav>
+  </header>
+  
+  <!-- Topbar with My Bookings -->
+  <!-- !-- <header class="topbar">
+    <div id="welcomeUser" style="margin-right:10px;"></div>
+  
+    <button class="back-btn"
+      onclick="toggleBookings()"
+      style="background: #2354f5; border: none; padding: 8px 15px; border-radius: 5px; cursor: pointer; color: white; font-weight: 600;">
+      My Bookings
+    </button> 
+  </header> --> 
+  
+  <!-- Welcome Section -->
+  <section id="welcome">
+    <div class="heading">
+        <h1>We Provide you The Best Doctors, Tasty Food, Quality Education, Fun & the Beauty..</h1>
+    </div>
+    <section class="container">
+     <h2 style="color: rgb(5, 13, 63); text-align: center;">CHOOSE A SERVICE CATEGORY</h2>
+      <div class="categories">
+        <div class="card" data-category="doctors">👨‍⚕️ Doctors</div>
+        <div class="card" data-category="restaurants">🍴 Restaurants</div>
+        <div class="card" data-category="schools">🏫 Schools</div>
+        <div class="card" data-category="playareas">🎡 Play Areas</div>
+        <div class="card" data-category="salons">💇‍♀️ Salons</div>
+      </div>
+    </section>
+  </section>
+  
+  <!-- Bookings Modal (move outside everything) -->
+  <div id="bookingsModal" class="modal hidden">
+    <div class="modal-inner">
+      <button class="modal-close" onclick="closeBookings()">✖</button>
+      <h2>My Bookings</h2>
+      <ul id="myBookingsList"></ul>
+    </div>
+  </div>
+  
+    
+    <!-- Services Section -->
+    <section id="services" class="previous-services">
+      <h2>OUR SERVICES</h2>
+      <div class="previous-services-list">
+        <div class="previous-service-card">
+          <i class="fa-solid fa-user-doctor fa-2x"></i>
+          <h3>Top Doctors</h3>
+          <p>Book appointments with the best doctors in Hyderabad, ensuring you receive quality medical care.</p>
+          <img src="https://cdn7.dissolve.com/p/D2115_224_405/D2115_224_405_1200.jpg">
+        </div>
+  
+        <div class="previous-service-card">
+          <i class="fa-solid fa-utensils fa-2x"></i>
+          <h3>Tasty Food</h3>
+          <p>Explore the city's culinary delights and order your favorite food from top-rated restaurants.</p>
+          <img src="https://img.freepik.com/premium-photo/photo-table-which-is-full-delicious-tasty-foods_763111-15798.jpg">
+        </div>
+  
+        <div class="previous-service-card">
+          <i class="fa-solid fa-school fa-2x"></i>
+          <h3>Quality Education</h3>
+          <p>Find the best educational institutions and courses in Hyderabad, helping you make informed decisions.</p>
+          <img src="https://tse2.mm.bing.net/th/id/OIP.d-qxSczZcUdWcjBk98VcOAHaE8?pid=Api&P=0&h=220">
+        </div>
+  
+        <div class="previous-service-card">
+          <i class="fa-solid fa-child-reaching fa-2x"></i>
+          <h3>Fun & Entertainment</h3>
+          <p>Book tickets for events, activities, and attractions, creating unforgettable experiences.</p>
+          <img src="https://i.ytimg.com/vi/UbNfTp1ZWsU/maxresdefault.jpg">
+        </div>
+  
+        <div class="previous-service-card">
+          <i class="fa-solid fa-spa fa-2x"></i>
+          <h3>Beauty & Wellness</h3>
+          <p>Pamper yourself with our range of beauty services, from salons to spas. for Brides and Groom</p>
+          <img src="https://stories.briefer.id/wp-content/uploads/2023/03/selenagomez1-989573a61f674999b51f9f569d4cc93a.jpg">
+        </div>
+      </div>
+    </section>
+  
+   
+  
+    <!-- Why Choose Us Section -->
+  <section id="why" class="why-section">
+    <h2>Why Choose CityLife Hyderabad?</h2>
+    <div class="why-list">
+      <div class="why-card">
+        <i class="fa-solid fa-bolt"></i>
+        <h3>Fast & Reliable</h3>
+        <p>Quick booking process and trusted service providers ensure smooth experiences.</p>
+      </div>
+      <div class="why-card">
+        <i class="fa-solid fa-shield-halved"></i>
+        <h3>Secure Payments</h3>
+        <p>With future integration of secure gateways, you’ll soon be able to pay online confidently.</p>
+      </div>
+      <div class="why-card">
+        <i class="fa-solid fa-handshake-angle"></i>
+        <h3>Trusted Partnerships</h3>
+        <p>We collaborate with verified professionals and businesses across the city.</p>
+      </div>
+    </div>
+  </section>
+  
+  <!-- Testimonials Section -->
+  <section id="testimonials" class="testimonials-section">
+    <h2>What People Say</h2>
+    <div class="testimonials-list">
+      <div class="testimonial-card">
+        <p>"An amazing experience — booked a doctor and got instant confirmation!"</p>
+        <h4>- Ahmed Khan</h4>
+      </div>
+      <div class="testimonial-card">
+        <p>"CityLife made it super easy to find food options and book educational services."</p>
+        <h4>- Sara Fatima</h4>
+      </div>
+      <div class="testimonial-card">
+        <p>"Love the design and idea! Waiting for the mobile app launch soon."</p>
+        <h4>- Bilal Hussain</h4>
+      </div>
+    </div>
+  </section>
+  
+  <!-- Future Updates Section -->
+  <section id="future" class="future-section">
+    <h2>Future Updations & Development Plan</h2>
+    <p>Our platform is continuously evolving to serve you better. Below are some of the major updates planned for CityLife Hyderabad:</p>
+  
+    <div class="future-list">
+      <div class="future-card">
+        <i class="fa-solid fa-network-wired"></i>
+        <h3>Three-Tier Architecture</h3>
+        <p>
+          We are moving towards a robust three-tier architecture — 
+          <strong>Presentation Layer</strong> (frontend website & app), 
+          <strong>Application Layer</strong> (backend APIs & logic), and 
+          <strong>Database Layer</strong> (secure user data storage). 
+          This will improve scalability and security.
+        </p>
+      </div>
+  
+      <div class="future-card">
+        <i class="fa-solid fa-credit-card"></i>
+        <h3>Online Payment Integration</h3>
+        <p>
+          Users will soon be able to make secure payments directly through our platform 
+          using <strong>JazzCash, EasyPaisa, and Bank Cards</strong>. 
+          Instant confirmations and receipts will be generated after each transaction.
+        </p>
+      </div>
+  
+      <div class="future-card">
+        <i class="fa-solid fa-mobile-screen"></i>
+        <h3>Mobile Application</h3>
+        <p>
+          A dedicated mobile app is under development, offering a smooth experience for users 
+          to explore services, make bookings, and stay connected with real-time updates.
+        </p>
+      </div>
+  
+      <div class="future-card">
+        <i class="fa-solid fa-chart-line"></i>
+        <h3>Analytics Dashboard (Admin)</h3>
+        <p>
+          A secure admin dashboard will provide insights into user activity, booking trends, 
+          and service performance to enhance decision-making.
+        </p>
+      </div>
+    </div>
+  </section>
+  
+  
+      <!-- Contact Section -->
+       <footer>
+    <section id="contact" class="contact-section">
+      <h2 style="color: white;">Contact Us</h2>
+    <div>📧 info@cityservices.com | 📞 +92 300 1234567</div>
+    <div class="social-links">
+      <a href="#"><i class="fab fa-facebook-f"></i></a>
+      <a href="#"><i class="fab fa-twitter"></i></a>
+      <a href="#"><i class="fab fa-instagram"></i></a>
+    </div>
+    <p>© 2025 City Services. All Rights Reserved.</p>
+    </section>
+</footer>
+</body>
+</html>
